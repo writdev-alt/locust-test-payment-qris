@@ -1,0 +1,20 @@
+services:
+  locust:
+    build: .
+    container_name: locust-qris-test
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      - LOCUST_HOST=${LOCUST_HOST:-http://ilonapay.test}
+    command: locust --host=${LOCUST_HOST:-http://ilonapay.test}
+    networks:
+      - locust-network
+
+networks:
+  locust-network:
+    driver: bridge
+
